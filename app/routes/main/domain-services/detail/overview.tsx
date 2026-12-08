@@ -1,6 +1,6 @@
 import { DetailContent } from '@/components/detail-content'
 import { AppPreloader } from '@/components/loader/pre-loader'
-import { useApp } from '@/context/AppContext'
+import { useApp } from 'tessera-ui'
 import { Badge } from '@/modules/shadcn/ui/badge'
 import { Popover, PopoverContent, PopoverTrigger } from '@/modules/shadcn/ui/popover'
 import { useDeleteDomainService, useDomainService } from '@/resources/hooks/domain-services'
@@ -27,7 +27,7 @@ export async function loader({ params }: { params: { domainID?: string } }) {
 
 export default function DomainServiceDetail() {
   const { apiUrl, nodeEnv, domainServiceId } = useLoaderData<typeof loader>()
-  const { token, isLoading: isLoadingAuth } = useApp()
+  const { token, isLoadingIdenties: isLoadingAuth } = useApp()
   const navigate = useNavigate()
   const deleteRef = useRef<DeleteConfirmationHandle>(null)
 
@@ -99,7 +99,8 @@ export default function DomainServiceDetail() {
             </Button>
             <Button
               variant="ghost"
-              className="flex w-full justify-start gap-2 hover:bg-destructive hover:text-white"
+              className="flex w-full justify-start gap-2 hover:bg-destructive
+                hover:text-destructive-foreground"
               onClick={() =>
                 deleteRef.current?.open({
                   title: 'Delete domain service?',

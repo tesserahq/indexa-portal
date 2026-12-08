@@ -1,6 +1,6 @@
 import { DataTable } from '@/components/data-table'
 import { AppPreloader } from '@/components/loader/pre-loader'
-import { useApp } from '@/context/AppContext'
+import { useApp } from 'tessera-ui'
 import { Badge } from '@/modules/shadcn/ui/badge'
 import { useProviders } from '@/resources/hooks/providers'
 import { ProviderType } from '@/resources/queries/providers'
@@ -14,7 +14,7 @@ export const getStatusBadgeProps = (status?: boolean) => {
     return { className: 'border-green-500 text-green-600' }
   }
 
-  return { className: 'border-red-500 text-red-600' }
+  return { className: 'border-destructive text-destructive' }
 }
 
 export function loader() {

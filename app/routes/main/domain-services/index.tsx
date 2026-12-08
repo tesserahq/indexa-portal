@@ -1,6 +1,6 @@
 import { DataTable } from '@/components/data-table'
 import { AppPreloader } from '@/components/loader/pre-loader'
-import { useApp } from '@/context/AppContext'
+import { useApp } from 'tessera-ui'
 import { Badge } from '@/modules/shadcn/ui/badge'
 import { Popover, PopoverContent, PopoverTrigger } from '@/modules/shadcn/ui/popover'
 import { useDeleteDomainService, useDomainServices } from '@/resources/hooks/domain-services'
@@ -21,7 +21,7 @@ export const getEnabledBadgeProps = (enabled?: boolean) => {
     return { label: 'Enabled', className: 'border-green-500 text-green-600' }
   }
 
-  return { label: 'Disabled', className: 'border-red-500 text-red-600' }
+  return { label: 'Disabled', className: 'border-destructive text-destructive' }
 }
 
 export async function loader({ request }: { request: Request }) {
@@ -42,7 +42,7 @@ export async function loader({ request }: { request: Request }) {
 
 export default function DomainServices() {
   const { apiUrl, nodeEnv, pagination } = useLoaderData<typeof loader>()
-  const { token, isLoading: isLoadingAuth } = useApp()
+  const { token, isLoadingIdenties: isLoadingAuth } = useApp()
   const navigate = useNavigate()
   const deleteRef = useRef<DeleteConfirmationHandle>(null)
 
@@ -171,7 +171,8 @@ export default function DomainServices() {
                 </Button>
                 <Button
                   variant="ghost"
-                  className="flex w-full justify-start gap-2 hover:bg-destructive hover:text-white"
+                  className="flex w-full justify-start gap-2 hover:bg-destructive
+                    hover:text-destructive-foreground"
                   onClick={() =>
                     deleteRef.current?.open({
                       title: 'Delete domain service?',

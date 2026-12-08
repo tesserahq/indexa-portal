@@ -1,6 +1,6 @@
 import { DomainServiceForm } from '@/components/crud-form/domain-service-form'
 import { AppPreloader } from '@/components/loader/pre-loader'
-import { useApp } from '@/context/AppContext'
+import { useApp } from 'tessera-ui'
 import { useDomainService, useUpdateDomainService } from '@/resources/hooks/domain-services'
 import { IQueryConfig } from '@/resources/queries'
 import {
@@ -24,7 +24,7 @@ export async function loader({ params }: { params: { id?: string } }) {
 
 export default function DomainServiceEdit() {
   const { apiUrl, nodeEnv, domainServiceId } = useLoaderData<typeof loader>()
-  const { token, isLoading: isLoadingAuth } = useApp()
+  const { token, isLoadingIdenties: isLoadingAuth } = useApp()
   const navigate = useNavigate()
 
   const config: IQueryConfig = { apiUrl: apiUrl!, token: token!, nodeEnv: nodeEnv }

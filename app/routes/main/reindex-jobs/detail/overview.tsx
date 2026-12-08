@@ -3,7 +3,7 @@ import { AppPreloader } from '@/components/loader/pre-loader'
 import CancelReindexJob, {
   type CancelReindexJobHandle,
 } from '@/components/dialog/cancel-reindex-job'
-import { useApp } from '@/context/AppContext'
+import { useApp } from 'tessera-ui'
 import { Badge } from '@/modules/shadcn/ui/badge'
 import { Popover, PopoverContent, PopoverTrigger } from '@/modules/shadcn/ui/popover'
 import {
@@ -31,7 +31,7 @@ export async function loader({ params }: { params: { reindexID?: string } }) {
 
 export default function ReindexJobDetail() {
   const { apiUrl, nodeEnv, reindexJobId } = useLoaderData<typeof loader>()
-  const { token, isLoading: isLoadingAuth } = useApp()
+  const { token, isLoadingIdenties: isLoadingAuth } = useApp()
   const navigate = useNavigate()
   const deleteRef = useRef<CancelReindexJobHandle>(null)
 
@@ -113,7 +113,8 @@ export default function ReindexJobDetail() {
             </Button>
             <Button
               variant="ghost"
-              className="flex w-full justify-start gap-2 hover:bg-destructive hover:text-white"
+              className="flex w-full justify-start gap-2 hover:bg-destructive
+                hover:text-destructive-foreground"
               onClick={() =>
                 deleteRef.current?.open({
                   title: 'Cancel reindex job?',

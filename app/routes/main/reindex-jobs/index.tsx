@@ -1,6 +1,6 @@
 import { DataTable } from '@/components/data-table'
 import { AppPreloader } from '@/components/loader/pre-loader'
-import { useApp } from '@/context/AppContext'
+import { useApp } from 'tessera-ui'
 import { Badge } from '@/modules/shadcn/ui/badge'
 import { Popover, PopoverContent, PopoverTrigger } from '@/modules/shadcn/ui/popover'
 import {
@@ -27,11 +27,11 @@ export const getStatusBadgeProps = (status?: string) => {
     case 'completed':
       return { label: 'Completed', className: 'border-green-500 text-green-600' }
     case 'failed':
-      return { label: 'Failed', className: 'border-red-500 text-red-600' }
+      return { label: 'Failed', className: 'border-destructive text-destructive' }
     case 'cancelled':
-      return { label: 'Cancelled', className: 'border-red-500 text-red-600' }
+      return { label: 'Cancelled', className: 'border-destructive text-destructive' }
     default:
-      return { label: '-', className: 'border-slate-300 text-slate-500' }
+      return { label: '-', className: 'border-border text-muted-foreground' }
   }
 }
 
@@ -53,7 +53,7 @@ export async function loader({ request }: { request: Request }) {
 
 export default function ReIndexJobs() {
   const { apiUrl, nodeEnv, pagination } = useLoaderData<typeof loader>()
-  const { token, isLoading: isLoadingAuth } = useApp()
+  const { token, isLoadingIdenties: isLoadingAuth } = useApp()
   const navigate = useNavigate()
   const deleteRef = useRef<CancelReindexJobHandle>(null)
 
@@ -204,7 +204,8 @@ export default function ReIndexJobs() {
                 </Button>
                 <Button
                   variant="ghost"
-                  className="flex w-full justify-start gap-2 hover:bg-destructive hover:text-white"
+                  className="flex w-full justify-start gap-2 hover:bg-destructive
+                    hover:text-destructive-foreground"
                   onClick={() =>
                     deleteRef.current?.open({
                       title: 'Cancel reindex job?',

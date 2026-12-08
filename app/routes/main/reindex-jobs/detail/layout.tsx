@@ -1,5 +1,5 @@
 import { AppPreloader } from '@/components/loader/pre-loader'
-import { useApp } from '@/context/AppContext'
+import { useApp } from 'tessera-ui'
 import useBreadcrumb from '@/hooks/useBreadcrumb'
 import { Button } from '@/modules/shadcn/ui/button'
 import { useReindexJob } from '@/resources/hooks/reindex-jobs'
