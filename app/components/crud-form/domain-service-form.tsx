@@ -63,7 +63,7 @@ function ArrayBadgeField({
         return (
           <FormItem>
             <FormLabel className="text-sm font-medium">
-              {label} {required && <span className="text-xs text-red-600">*</span>}
+              {label} {required && <span className="text-xs text-destructive">*</span>}
             </FormLabel>
             {description && <FormDescription>{description}</FormDescription>}
             <div className="flex items-center gap-2">

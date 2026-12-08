@@ -99,7 +99,8 @@ export default function DomainServiceDetail() {
             </Button>
             <Button
               variant="ghost"
-              className="flex w-full justify-start gap-2 hover:bg-destructive hover:text-white"
+              className="flex w-full justify-start gap-2 hover:bg-destructive
+                hover:text-destructive-foreground"
               onClick={() =>
                 deleteRef.current?.open({
                   title: 'Delete domain service?',

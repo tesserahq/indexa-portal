@@ -11,8 +11,8 @@ export function SidebarPanel({ menuItems }: ISidebarPanelProps) {
 
   return (
     <div
-      className="sidebar-panel bg-peat-50 dark:bg-sidebar-background flex h-full grow flex-col
-        justify-between bg-white">
+      className="sidebar-panel flex h-full grow flex-col justify-between bg-card
+        dark:bg-sidebar-background">
       <div className="flex w-full flex-col">
         {/* Sidebar Panel Body */}
         <div className="sidebar-body">
@@ -22,8 +22,8 @@ export function SidebarPanel({ menuItems }: ISidebarPanelProps) {
                 <div key={item.path}>
                   <li
                     className={cn(
-                      `dark:hover:bg-background flex items-center justify-between overflow-hidden
-                      rounded hover:bg-slate-50`,
+                      `flex items-center justify-between overflow-hidden rounded hover:bg-muted
+                      dark:hover:bg-background`,
                       isMenuActive(item.path) && 'bg-accent hover:bg-accent'
                     )}>
                     <Link
@@ -34,9 +34,7 @@ export function SidebarPanel({ menuItems }: ISidebarPanelProps) {
                     </Link>
                   </li>
 
-                  {item.divider && (
-                    <hr className="my-2 border-t border-slate-200 dark:border-slate-700" />
-                  )}
+                  {item.divider && <hr className="my-2 border-t border-border" />}
                 </div>
               ))}
             </ul>

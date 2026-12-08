@@ -21,7 +21,7 @@ export const getEnabledBadgeProps = (enabled?: boolean) => {
     return { label: 'Enabled', className: 'border-green-500 text-green-600' }
   }
 
-  return { label: 'Disabled', className: 'border-red-500 text-red-600' }
+  return { label: 'Disabled', className: 'border-destructive text-destructive' }
 }
 
 export async function loader({ request }: { request: Request }) {
@@ -171,7 +171,8 @@ export default function DomainServices() {
                 </Button>
                 <Button
                   variant="ghost"
-                  className="flex w-full justify-start gap-2 hover:bg-destructive hover:text-white"
+                  className="flex w-full justify-start gap-2 hover:bg-destructive
+                    hover:text-destructive-foreground"
                   onClick={() =>
                     deleteRef.current?.open({
                       title: 'Delete domain service?',

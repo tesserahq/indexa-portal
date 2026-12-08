@@ -113,7 +113,8 @@ export default function ReindexJobDetail() {
             </Button>
             <Button
               variant="ghost"
-              className="flex w-full justify-start gap-2 hover:bg-destructive hover:text-white"
+              className="flex w-full justify-start gap-2 hover:bg-destructive
+                hover:text-destructive-foreground"
               onClick={() =>
                 deleteRef.current?.open({
                   title: 'Cancel reindex job?',
