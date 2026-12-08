@@ -1,5 +1,5 @@
 import { DomainServiceForm } from '@/components/crud-form/domain-service-form'
-import { useApp } from '@/context/AppContext'
+import { useApp } from 'tessera-ui'
 import { useCreateDomainService } from '@/resources/hooks/domain-services'
 import { IQueryConfig } from '@/resources/queries'
 import {

@@ -5,7 +5,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@shadcn/
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@shadcn/ui/select'
 import { cn } from '@shadcn/lib/utils'
 import { useNavigate } from 'react-router'
-import { useApp } from '@/context/AppContext'
+import { useApp } from 'tessera-ui'
 
 interface Props {
   selectedTheme: string

@@ -1,5 +1,5 @@
 import { ReindexJobForm } from '@/components/crud-form/reindex-job-form'
-import { useApp } from '@/context/AppContext'
+import { useApp } from 'tessera-ui'
 import { useCreateReindexJob } from '@/resources/hooks/reindex-jobs'
 import { IQueryConfig } from '@/resources/queries'
 import {

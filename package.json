@@ -85,7 +85,7 @@
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.0",
     "tailwindcss-animate": "^1.0.7",
-    "tessera-ui": "github:tesserahq/tessera-ui#v0.1.1",
+    "tessera-ui": "github:tesserahq/tessera-ui#b28ebcda89d8804be9026929def89f6f03f64f4f",
     "tsx": "4.23.15",
     "zod": "^4.6.7"
   },
@@ -108,7 +108,7 @@
     "@types/node": "^25.0.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@typescript-eslint/eslint-plugin": "^8.72.0",
+    "@typescript-eslint/eslint-plugin": "8.72.0",
     "@typescript-eslint/parser": "^8.72.0",
     "@vitest/ui": "^4.0.0",
     "crypto-js": "^4.2.0",

@@ -3,7 +3,7 @@ import { AppPreloader } from '@/components/loader/pre-loader'
 import CancelReindexJob, {
   type CancelReindexJobHandle,
 } from '@/components/dialog/cancel-reindex-job'
-import { useApp } from '@/context/AppContext'
+import { useApp } from 'tessera-ui'
 import { Badge } from '@/modules/shadcn/ui/badge'
 import { Popover, PopoverContent, PopoverTrigger } from '@/modules/shadcn/ui/popover'
 import {

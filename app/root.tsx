@@ -1,4 +1,3 @@
-import { Auth0Provider } from '@auth0/auth0-react'
 import type { LinksFunction, LoaderFunctionArgs } from 'react-router'
 import {
   data,
@@ -9,6 +8,7 @@ import {
   Scripts,
   ScrollRestoration,
   useLoaderData,
+  useNavigate,
 } from 'react-router'
 import { AuthenticityTokenProvider } from 'remix-utils/csrf/react'
 
@@ -22,7 +22,6 @@ import ReactCountryStateCityCSS from 'react-country-state-city/dist/react-countr
 import 'react-day-picker/style.css'
 // import { Toaster } from '@shadcn/ui/sonner'
 import { ProgressBar } from '@/components/loader/progress-bar'
-import { AppProvider } from '@/context/AppContext'
 import { getHints } from '@/hooks/useHints'
 import { useNonce } from '@/hooks/useNonce'
 import { getTheme, Theme, useTheme } from '@/hooks/useTheme'
@@ -33,7 +32,7 @@ import { metaObject } from '@/utils/helpers/meta.helper'
 import { combineHeaders, getDomainUrl } from '@/utils/helpers/misc.helper'
 import { library } from '@fortawesome/fontawesome-svg-core'
 import { fab } from '@fortawesome/free-brands-svg-icons'
-import { Toaster } from 'tessera-ui/components'
+import { AuthProvider, Toaster } from 'tessera-ui'
 
 library.add(fab)
 
@@ -140,7 +139,7 @@ function Document({
         {children}
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
-        <Toaster position="top-right" theme={theme} duration={10000} />
+        <Toaster position="top-right" theme={theme} duration={10000} richColors />
       </body>
     </html>
   )
@@ -161,26 +160,29 @@ export default function AppWithProviders() {
 
   const nonce = useNonce()
   const theme = useTheme()
+  const navigate = useNavigate()
 
   return (
     <Document nonce={nonce} theme={theme}>
       <ProgressBar />
       <AuthenticityTokenProvider token={csrfToken}>
-        <Auth0Provider
-          domain={domain ?? ''}
-          clientId={clientID ?? ''}
-          authorizationParams={{
-            redirect_uri: hostUrl || 'http://localhost:3000',
-            organization: organizationID,
-            audience: audience,
-          }}>
-          {/* To check if the route is a public gazette share page */}
-          <AppProvider identiesApiUrl={identiesApiUrl!} nodeEnv={nodeEnv}>
-            <ReactQueryProvider>
-              <Outlet />
-            </ReactQueryProvider>
-          </AppProvider>
-        </Auth0Provider>
+        <AuthProvider
+          auth0={{
+            domain: domain ?? '',
+            clientId: clientID ?? '',
+            audience: audience ?? '',
+            organizationID: organizationID ?? '',
+            redirectUri: hostUrl || 'http://localhost:3000',
+          }}
+          identiesApiUrl={identiesApiUrl ?? ''}
+          onUnauthenticated={() => {
+            navigate('/')
+          }}
+          requireAuth={false}>
+          <ReactQueryProvider>
+            <Outlet />
+          </ReactQueryProvider>
+        </AuthProvider>
       </AuthenticityTokenProvider>
     </Document>
   )

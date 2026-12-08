@@ -1,7 +1,7 @@
 import { DataTable } from '@/components/data-table'
 import DialogPreviewJson, { PreviewJsonHandle } from '@/components/dialog/preview-json'
 import { AppPreloader } from '@/components/loader/pre-loader'
-import { useApp } from '@/context/AppContext'
+import { useApp } from 'tessera-ui'
 import { Button } from '@/modules/shadcn/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/modules/shadcn/ui/popover'
 import { useEvents } from '@/resources/hooks/events'

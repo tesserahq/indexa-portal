@@ -25,6 +25,7 @@ export default defineConfig((config) => {
     resolve: {
       alias: aliases,
       tsconfigPaths: true,
+      dedupe: ['react', 'react-dom', '@auth0/auth0-react'],
     },
     server: {
       port: 3000,
