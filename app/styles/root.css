@@ -96,7 +96,7 @@ body {
 }
 
 .sidebar-panel {
-  @apply dark:shadow-navy-900/60 md:animate-slide-left fixed top-[61px] left-0 z-30 h-full
+  @apply dark:shadow-black/20 md:animate-slide-left fixed top-[61px] left-0 z-30 h-full
     w-[calc(var(--main-sidebar-width)+var(--sidebar-panel-width))] -translate-x-full transform-gpu
     transition-transform delay-150 duration-100 ease-in md:delay-0;
 }
@@ -106,7 +106,7 @@ body {
 }
 
 .sidebar-panel-min {
-  @apply dark:shadow-navy-900/60 fixed top-[61px] z-40 h-full w-[var(--sidebar-panel-min-width)]
+  @apply dark:shadow-black/20 fixed top-[61px] z-40 h-full w-[var(--sidebar-panel-min-width)]
     shrink-0 -translate-x-full transform-gpu border-r border-solid border-border
     transition-transform duration-200 ease-in md:translate-x-[var(--main-sidebar-width)];
 }
