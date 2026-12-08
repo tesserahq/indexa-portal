@@ -32,7 +32,7 @@ export async function loader({ request }: { request: Request }) {
 
 export default function EventsListing() {
   const { apiUrl, nodeEnv, pagination } = useLoaderData<typeof loader>()
-  const { token, isLoading: isLoadingAuth } = useApp()
+  const { token, isLoadingIdenties: isLoadingAuth } = useApp()
   const dialogRef = useRef<PreviewJsonHandle>(null)
 
   const config = { apiUrl: apiUrl!, token: token!, nodeEnv: nodeEnv }

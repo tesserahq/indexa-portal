@@ -27,7 +27,7 @@ export async function loader({ params }: { params: { domainID?: string } }) {
 
 export default function DomainServiceDetail() {
   const { apiUrl, nodeEnv, domainServiceId } = useLoaderData<typeof loader>()
-  const { token, isLoading: isLoadingAuth } = useApp()
+  const { token, isLoadingIdenties: isLoadingAuth } = useApp()
   const navigate = useNavigate()
   const deleteRef = useRef<DeleteConfirmationHandle>(null)
 

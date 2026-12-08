@@ -31,7 +31,7 @@ export async function loader({ params }: { params: { reindexID?: string } }) {
 
 export default function ReindexJobDetail() {
   const { apiUrl, nodeEnv, reindexJobId } = useLoaderData<typeof loader>()
-  const { token, isLoading: isLoadingAuth } = useApp()
+  const { token, isLoadingIdenties: isLoadingAuth } = useApp()
   const navigate = useNavigate()
   const deleteRef = useRef<CancelReindexJobHandle>(null)
 

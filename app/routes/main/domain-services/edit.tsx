@@ -24,7 +24,7 @@ export async function loader({ params }: { params: { id?: string } }) {
 
 export default function DomainServiceEdit() {
   const { apiUrl, nodeEnv, domainServiceId } = useLoaderData<typeof loader>()
-  const { token, isLoading: isLoadingAuth } = useApp()
+  const { token, isLoadingIdenties: isLoadingAuth } = useApp()
   const navigate = useNavigate()
 
   const config: IQueryConfig = { apiUrl: apiUrl!, token: token!, nodeEnv: nodeEnv }

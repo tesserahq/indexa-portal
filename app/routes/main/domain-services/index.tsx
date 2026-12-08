@@ -42,7 +42,7 @@ export async function loader({ request }: { request: Request }) {
 
 export default function DomainServices() {
   const { apiUrl, nodeEnv, pagination } = useLoaderData<typeof loader>()
-  const { token, isLoading: isLoadingAuth } = useApp()
+  const { token, isLoadingIdenties: isLoadingAuth } = useApp()
   const navigate = useNavigate()
   const deleteRef = useRef<DeleteConfirmationHandle>(null)
 
