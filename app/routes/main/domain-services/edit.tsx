@@ -11,14 +11,14 @@ import {
 import { useLoaderData, useNavigate } from 'react-router'
 import { EmptyContent } from 'tessera-ui/components'
 
-export async function loader({ params }: { params: { id?: string } }) {
+export async function loader({ params }: { params: { domainID?: string } }) {
   const apiUrl = process.env.API_URL
   const nodeEnv = process.env.NODE_ENV
 
   return {
     apiUrl,
     nodeEnv,
-    domainServiceId: params.id ?? '',
+    domainServiceId: params.domainID ?? '',
   }
 }
 
@@ -39,7 +39,7 @@ export default function DomainServiceEdit() {
     },
   })
 
-  if (isLoading) {
+  if (isLoading || isLoadingAuth || !token) {
     return <AppPreloader />
   }
 
